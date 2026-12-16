@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "The infinite-dimensional endpoint of the quantum transport cost cones: a Lean 4 formalization"
+type: software
+authors:
+  - name: "Nobody"
+repository-code: "https://github.com/OWNER/transport-cone-endpoint"
+license: Apache-2.0
+keywords:
+  - quantum optimal transport
+  - transport cost cones
+  - operator norm
+  - Lean 4
