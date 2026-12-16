@@ -155,13 +155,6 @@ Names are in the namespace `QuantumTransportEndpoint`.
 - [`exists_sourceCfcLiteralEndpoint_distance_one_from_orthPairClosure`](TransportConeEndpoint/SourceCfcLiteralEndpoint.lean)<br>
   Internal form of the second theorem.
 
-- [`sourceTwoLevelFunctionalCost_eq_edge`](TransportConeEndpoint/SourceTwoLevelFunctionalCalculus.lean)<br>
-  For every projection $`P`$ and every $`q>0`$, the following identity holds.
-
-  ```math
-  \lvert P\otimes I-I\otimes P^{\mathsf T}\rvert^q=P\otimes(1-P)^{\mathsf T}+(1-P)\otimes P^{\mathsf T}
-  ```
-
 - [`sourceRankOneEdge_norm_eq_one`](TransportConeEndpoint/SourceRankOneDirectNorm.lean)<br>
   The witness has norm $`1`$.
 
@@ -176,6 +169,14 @@ Names are in the namespace `QuantumTransportEndpoint`.
   [`sourcePositive_nonneg_smul`](TransportConeEndpoint/SourcePositiveCone.lean)<br>
   [`sourceFiniteOrderCone_add`](TransportConeEndpoint/SourceFiniteConeOperations.lean)<br>
   Closedness and cone operations for the spectral-block form of the endpoint (not used by the headline proofs).
+
+### Projection identity
+
+For every projection $`P`$ and every $`q>0`$, [`sourceTwoLevelFunctionalCost_eq_edge`](TransportConeEndpoint/SourceTwoLevelFunctionalCalculus.lean) gives the following identity.
+
+```math
+\lvert P\otimes I-I\otimes P^{\mathsf T}\rvert^q=P\otimes(1-P)^{\mathsf T}+(1-P)\otimes P^{\mathsf T}
+```
 
 The [problem and definitions](#the-problem) and [theorem map](#all-main-theorems) are above.
 A written proof for a general reader is in [paper/paper.pdf](paper/paper.pdf).

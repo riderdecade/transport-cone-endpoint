@@ -137,13 +137,6 @@ Lean 检查证明。它无法检查的是：陈述是否说了你以为它说的
 - [`exists_sourceCfcLiteralEndpoint_distance_one_from_orthPairClosure`](TransportConeEndpoint/SourceCfcLiteralEndpoint.lean)<br>
   第二个定理的内部形式。
 
-- [`sourceTwoLevelFunctionalCost_eq_edge`](TransportConeEndpoint/SourceTwoLevelFunctionalCalculus.lean)<br>
-  对投影 $`P`$ 与每个 $`q>0`$，有
-
-  ```math
-  \lvert P\otimes I-I\otimes P^{\mathsf T}\rvert^q=P\otimes(1-P)^{\mathsf T}+(1-P)\otimes P^{\mathsf T}
-  ```
-
 - [`sourceRankOneEdge_norm_eq_one`](TransportConeEndpoint/SourceRankOneDirectNorm.lean)<br>
   见证元范数为 $`1`$。
 
@@ -152,6 +145,14 @@ Lean 检查证明。它无法检查的是：陈述是否说了你以为它说的
 
 - [`sourceOrthPairCone_eq_literal`](TransportConeEndpoint/SourceOrthPairLiteralBridge.lean)<br>
   对锥的两种写法相等。
+
+### 投影恒等式
+
+对任意投影 $`P`$ 和任意 $`q>0`$，[`sourceTwoLevelFunctionalCost_eq_edge`](TransportConeEndpoint/SourceTwoLevelFunctionalCalculus.lean) 给出以下恒等式。
+
+```math
+\lvert P\otimes I-I\otimes P^{\mathsf T}\rvert^q=P\otimes(1-P)^{\mathsf T}+(1-P)\otimes P^{\mathsf T}
+```
 
 [问题与定义](#问题是什么)和[定理索引](#全部主要定理)见上文；
 面向一般读者的书面证明见 [paper/paper.pdf](paper/paper.pdf)。
