@@ -37,7 +37,7 @@
 >   是否恰好就是来源中的对象。<strong>没有领域专家对照来源手稿独立审查过。</strong>这些定义只是被
 >   对照来源文本阅读比较过（见[问题与定义](#问题是什么)）；如果某个定义有细微偏差，
 >   定理回答的就是一个略有不同的问题。定义在下面逐条写出，供读者核对。
-> - **来源留白的一个选择：**来源说该问题"需要选定拓扑"。这里的闭包取在 $`\mathcal H\otimes\overline{\mathcal H}`$ 上有界算子的**算子范数**下，
+> - <strong>来源留白的一个选择：</strong>来源说该问题"需要选定拓扑"。这里的闭包取在 $`\mathcal H\otimes\overline{\mathcal H}`$ 上有界算子的<strong>算子范数</strong>下，
 >   $`\mathcal H`$ 可以是任意无穷维复 Hilbert 空间（可分或不可分）。结果对其他拓扑没有任何说明。
 > - <strong>不主张优先权：</strong>没有确认优先权。
 > - <strong>未建立的内容：</strong>对 $`\mathbf C_\infty(\mathcal H)`$ 的紧部分的任何刻画（见[未建立的内容](#未建立的内容)）。
@@ -59,15 +59,15 @@ $`E_{uv}=P_u\otimes P_v^{\mathsf T}+P_v\otimes P_u^{\mathsf T}`$（$`P_u`$ 是�
 
 | 对象 | 定义 |
 | --- | --- |
-| 空间 | $`L=\mathcal H\,\widehat\otimes\,\overline{\mathcal H}`$，完备化的 Hilbert 张量积；$`\overline{\mathcal H}`$ 用强对偶 $`\mathcal H^{\ast}`$ 建模，内积取使 Riesz 映射 $`v\mapsto\langle v,\cdot\rangle`$ 成为反酉的那个 |
+| 空间 | $`L=\mathcal H\,\widehat{\otimes}\,\overline{\mathcal H}`$，完备化的 Hilbert 张量积；$`\overline{\mathcal H}`$ 用强对偶 $`\mathcal H^{\ast}`$ 建模，内积取使 Riesz 映射 $`v\mapsto\langle v,\cdot\rangle`$ 成为反酉的那个 |
 | 转置 | 对有界算子 $`T`$，$`T^{\mathsf T}\varphi=\varphi\circ T`$；用 $`\bar v=\langle v,\cdot\rangle`$ 表示即 $`T^{\mathsf T}\bar v=\overline{T^{\ast}v}`$ |
 | 代价 | $`G_q(A)=\lvert A\otimes I-I\otimes A^{\mathsf T}\rvert^{q}`$，$`\lvert\cdot\rvert^q`$ 取 C\*-代数 $`B(L)`$ 中的连续函数演算 |
-| 有限谱观测量 | 有界 $`A`$，满足 $`A^{\ast}=A`$ 且 $`\operatorname{spec}(A)`$ 有限 |
+| 有限谱观测量 | 有界 $`A`$，满足 $`A^{\ast}=A`$ 且 $`\mathrm{spec}(A)`$ 有限 |
 | $`\mathbf C_q`$ | 有限谱观测量代价的全部有限和 $`\sum_{i<n}G_q(A_i)`$（$`n=0`$ 给出 $`0`$） |
 | $`\mathbf C_\infty`$ | 全部 $`C\ge 0`$（Loewner 序），使得 $`\forall\varepsilon>0\ \exists q_0>0\ \forall q\ge q_0\ \exists B\in\mathbf C_q`$，$`\lVert C-B\rVert\le\varepsilon`$ |
 | 对代价 | $`E_{uv}=P_u\otimes P_v^{\mathsf T}+P_v\otimes P_u^{\mathsf T}`$，$`\lVert u\rVert=\lVert v\rVert=1`$，$`\langle u,v\rangle=0`$ |
 | 对锥及其闭包 | 有限和 $`\sum_p c_pE_{u_pv_p}`$，$`c_p\ge 0`$（允许空和 $`0`$）；闭包取在 $`B(L)`$ 的算子范数下 |
-| 距离 | $`\operatorname{dist}(T,K)=\inf_{F\in K}\lVert T-F\rVert`$ |
+| 距离 | $`\mathrm{dist}(T,K)=\inf_{F\in K}\lVert T-F\rVert`$ |
 
 ### 见证元
 
@@ -122,17 +122,36 @@ Lean 检查证明。它无法检查的是：陈述是否说了你以为它说的
 
 名字都在命名空间 `QuantumTransportEndpoint` 中。
 
-| 定理 | 含义 | 文件 |
-| --- | --- | --- |
-| `main_endpoint_ne_closed_orthPairCone` | 无穷维 $`\mathcal H`$ 上，端点锥不等于对锥的闭包 | [Results](TransportConeEndpoint/Results.lean) |
-| `main_endpoint_distance_one_from_orthPairClosure` | 某个端点元素与该闭包的距离恰为 $`1`$ | [Results](TransportConeEndpoint/Results.lean) |
-| `main_endpoint_distance_one_unfolded` | 同上，端点条件完全展开 | [Results](TransportConeEndpoint/Results.lean) |
-| `sourceCfcLiteralEndpoint_ne_closed_orthPairCone` | 第一个定理的内部形式 | [SourceCfcLiteralEndpoint](TransportConeEndpoint/SourceCfcLiteralEndpoint.lean) |
-| `exists_sourceCfcLiteralEndpoint_distance_one_from_orthPairClosure` | 第二个定理的内部形式 | [SourceCfcLiteralEndpoint](TransportConeEndpoint/SourceCfcLiteralEndpoint.lean) |
-| `sourceTwoLevelFunctionalCost_eq_edge` | 对投影 $`P`$ 与每个 $`q>0`$，$`\lvert P\otimes I-I\otimes P^{\mathsf T}\rvert^q=P\otimes(1-P)^{\mathsf T}+(1-P)\otimes P^{\mathsf T}`$ | [SourceTwoLevelFunctionalCalculus](TransportConeEndpoint/SourceTwoLevelFunctionalCalculus.lean) |
-| `sourceRankOneEdge_norm_eq_one` | 见证元范数为 $`1`$ | [SourceRankOneDirectNorm](TransportConeEndpoint/SourceRankOneDirectNorm.lean) |
-| `sourceRankOneEdge_one_le_norm_sub_closure` | 到闭包中每个元素的距离至少为 $`1`$ | [SourceRankOneDistance](TransportConeEndpoint/SourceRankOneDistance.lean) |
-| `sourceOrthPairCone_eq_literal` | 对锥的两种写法相等 | [SourceOrthPairLiteralBridge](TransportConeEndpoint/SourceOrthPairLiteralBridge.lean) |
+- [`main_endpoint_ne_closed_orthPairCone`](TransportConeEndpoint/Results.lean)<br>
+  无穷维 $`\mathcal H`$ 上，端点锥不等于对锥的闭包。
+
+- [`main_endpoint_distance_one_from_orthPairClosure`](TransportConeEndpoint/Results.lean)<br>
+  某个端点元素与该闭包的距离恰为 $`1`$。
+
+- [`main_endpoint_distance_one_unfolded`](TransportConeEndpoint/Results.lean)<br>
+  同上，端点条件完全展开。
+
+- [`sourceCfcLiteralEndpoint_ne_closed_orthPairCone`](TransportConeEndpoint/SourceCfcLiteralEndpoint.lean)<br>
+  第一个定理的内部形式。
+
+- [`exists_sourceCfcLiteralEndpoint_distance_one_from_orthPairClosure`](TransportConeEndpoint/SourceCfcLiteralEndpoint.lean)<br>
+  第二个定理的内部形式。
+
+- [`sourceTwoLevelFunctionalCost_eq_edge`](TransportConeEndpoint/SourceTwoLevelFunctionalCalculus.lean)<br>
+  对投影 $`P`$ 与每个 $`q>0`$，有
+
+  ```math
+  \lvert P\otimes I-I\otimes P^{\mathsf T}\rvert^q=P\otimes(1-P)^{\mathsf T}+(1-P)\otimes P^{\mathsf T}
+  ```
+
+- [`sourceRankOneEdge_norm_eq_one`](TransportConeEndpoint/SourceRankOneDirectNorm.lean)<br>
+  见证元范数为 $`1`$。
+
+- [`sourceRankOneEdge_one_le_norm_sub_closure`](TransportConeEndpoint/SourceRankOneDistance.lean)<br>
+  到闭包中每个元素的距离至少为 $`1`$。
+
+- [`sourceOrthPairCone_eq_literal`](TransportConeEndpoint/SourceOrthPairLiteralBridge.lean)<br>
+  对锥的两种写法相等。
 
 [问题与定义](#问题是什么)和[定理索引](#全部主要定理)见上文；
 面向一般读者的书面证明见 [paper/paper.pdf](paper/paper.pdf)。

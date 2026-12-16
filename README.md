@@ -72,15 +72,15 @@ dimension, $`\mathbf C_\infty`$ is the norm closure of that cone.
 
 | Object | Definition |
 | --- | --- |
-| Space | $`L=\mathcal H\,\widehat\otimes\,\overline{\mathcal H}`$, the completed Hilbert tensor product; $`\overline{\mathcal H}`$ is modelled by the strong dual $`\mathcal H^{\ast}`$ with the inner product that makes the Riesz map $`v\mapsto\langle v,\cdot\rangle`$ an antiunitary |
+| Space | $`L=\mathcal H\,\widehat{\otimes}\,\overline{\mathcal H}`$, the completed Hilbert tensor product; $`\overline{\mathcal H}`$ is modelled by the strong dual $`\mathcal H^{\ast}`$ with the inner product that makes the Riesz map $`v\mapsto\langle v,\cdot\rangle`$ an antiunitary |
 | Transpose | for bounded $`T`$ on $`\mathcal H`$, $`T^{\mathsf T}\varphi=\varphi\circ T`$ on $`\mathcal H^{\ast}`$; in terms of $`\bar v=\langle v,\cdot\rangle`$ this is $`T^{\mathsf T}\bar v=\overline{T^{\ast}v}`$ |
 | Cost | $`G_q(A)=\lvert A\otimes I-I\otimes A^{\mathsf T}\rvert^{q}`$, with $`\lvert\cdot\rvert^q`$ the continuous functional calculus in the C\*-algebra $`B(L)`$ |
-| Finite-spectrum observable | bounded $`A`$ with $`A^{\ast}=A`$ and $`\operatorname{spec}(A)`$ finite |
+| Finite-spectrum observable | bounded $`A`$ with $`A^{\ast}=A`$ and $`\mathrm{spec}(A)`$ finite |
 | $`\mathbf C_q`$ | all finite sums $`\sum_{i<n}G_q(A_i)`$ of costs of finite-spectrum observables ($`n=0`$ gives $`0`$) |
 | $`\mathbf C_\infty`$ | all $`C\ge 0`$ (Loewner order) such that $`\forall\varepsilon>0\ \exists q_0>0\ \forall q\ge q_0\ \exists B\in\mathbf C_q`$ with $`\lVert C-B\rVert\le\varepsilon`$ |
 | Pair cost | $`E_{uv}=P_u\otimes P_v^{\mathsf T}+P_v\otimes P_u^{\mathsf T}`$ for $`\lVert u\rVert=\lVert v\rVert=1`$, $`\langle u,v\rangle=0`$ |
 | Pair cone, closure | finite sums $`\sum_p c_pE_{u_pv_p}`$, $`c_p\ge 0`$ (empty sum $`0`$ allowed); the closure is in the operator norm of $`B(L)`$ |
-| Distance | $`\operatorname{dist}(T,K)=\inf_{F\in K}\lVert T-F\rVert`$ |
+| Distance | $`\mathrm{dist}(T,K)=\inf_{F\in K}\lVert T-F\rVert`$ |
 
 ### The witness
 
@@ -140,18 +140,42 @@ whose header describes each definition in words. The definitions they use are in
 
 Names are in the namespace `QuantumTransportEndpoint`.
 
-| Theorem | What it says | File |
-| --- | --- | --- |
-| `main_endpoint_ne_closed_orthPairCone` | for infinite-dimensional $`\mathcal H`$, the endpoint cone is not the closure of the pair cone | [Results](TransportConeEndpoint/Results.lean) |
-| `main_endpoint_distance_one_from_orthPairClosure` | some endpoint element is at distance exactly $`1`$ from that closure | [Results](TransportConeEndpoint/Results.lean) |
-| `main_endpoint_distance_one_unfolded` | the same with the endpoint conditions written out | [Results](TransportConeEndpoint/Results.lean) |
-| `sourceCfcLiteralEndpoint_ne_closed_orthPairCone` | internal form of the first theorem | [SourceCfcLiteralEndpoint](TransportConeEndpoint/SourceCfcLiteralEndpoint.lean) |
-| `exists_sourceCfcLiteralEndpoint_distance_one_from_orthPairClosure` | internal form of the second theorem | [SourceCfcLiteralEndpoint](TransportConeEndpoint/SourceCfcLiteralEndpoint.lean) |
-| `sourceTwoLevelFunctionalCost_eq_edge` | for a projection $`P`$ and every $`q>0`$, $`\lvert P\otimes I-I\otimes P^{\mathsf T}\rvert^q=P\otimes(1-P)^{\mathsf T}+(1-P)\otimes P^{\mathsf T}`$ | [SourceTwoLevelFunctionalCalculus](TransportConeEndpoint/SourceTwoLevelFunctionalCalculus.lean) |
-| `sourceRankOneEdge_norm_eq_one` | the witness has norm $`1`$ | [SourceRankOneDirectNorm](TransportConeEndpoint/SourceRankOneDirectNorm.lean) |
-| `sourceRankOneEdge_one_le_norm_sub_closure` | distance at least $`1`$ from every element of the closure | [SourceRankOneDistance](TransportConeEndpoint/SourceRankOneDistance.lean) |
-| `sourceOrthPairCone_eq_literal` | the two presentations of the pair cone agree | [SourceOrthPairLiteralBridge](TransportConeEndpoint/SourceOrthPairLiteralBridge.lean) |
-| `sourceLiteralEndpoint_isClosed`, `sourceLiteralEndpoint_add`, `sourcePositive_nonneg_smul`, `sourceFiniteOrderCone_add` | closedness and cone operations for the spectral-block form of the endpoint (not used by the headline proofs) | [SourceLiteralEndpoint](TransportConeEndpoint/SourceLiteralEndpoint.lean), [SourceEndpointAddition](TransportConeEndpoint/SourceEndpointAddition.lean), [SourcePositiveCone](TransportConeEndpoint/SourcePositiveCone.lean), [SourceFiniteConeOperations](TransportConeEndpoint/SourceFiniteConeOperations.lean) |
+- [`main_endpoint_ne_closed_orthPairCone`](TransportConeEndpoint/Results.lean)<br>
+  For infinite-dimensional $`\mathcal H`$, the endpoint cone is not the closure of the pair cone.
+
+- [`main_endpoint_distance_one_from_orthPairClosure`](TransportConeEndpoint/Results.lean)<br>
+  Some endpoint element is at distance exactly $`1`$ from that closure.
+
+- [`main_endpoint_distance_one_unfolded`](TransportConeEndpoint/Results.lean)<br>
+  The same with the endpoint conditions written out.
+
+- [`sourceCfcLiteralEndpoint_ne_closed_orthPairCone`](TransportConeEndpoint/SourceCfcLiteralEndpoint.lean)<br>
+  Internal form of the first theorem.
+
+- [`exists_sourceCfcLiteralEndpoint_distance_one_from_orthPairClosure`](TransportConeEndpoint/SourceCfcLiteralEndpoint.lean)<br>
+  Internal form of the second theorem.
+
+- [`sourceTwoLevelFunctionalCost_eq_edge`](TransportConeEndpoint/SourceTwoLevelFunctionalCalculus.lean)<br>
+  For every projection $`P`$ and every $`q>0`$, the following identity holds.
+
+  ```math
+  \lvert P\otimes I-I\otimes P^{\mathsf T}\rvert^q=P\otimes(1-P)^{\mathsf T}+(1-P)\otimes P^{\mathsf T}
+  ```
+
+- [`sourceRankOneEdge_norm_eq_one`](TransportConeEndpoint/SourceRankOneDirectNorm.lean)<br>
+  The witness has norm $`1`$.
+
+- [`sourceRankOneEdge_one_le_norm_sub_closure`](TransportConeEndpoint/SourceRankOneDistance.lean)<br>
+  Distance at least $`1`$ from every element of the closure.
+
+- [`sourceOrthPairCone_eq_literal`](TransportConeEndpoint/SourceOrthPairLiteralBridge.lean)<br>
+  The two presentations of the pair cone agree.
+
+- [`sourceLiteralEndpoint_isClosed`](TransportConeEndpoint/SourceLiteralEndpoint.lean)<br>
+  [`sourceLiteralEndpoint_add`](TransportConeEndpoint/SourceEndpointAddition.lean)<br>
+  [`sourcePositive_nonneg_smul`](TransportConeEndpoint/SourcePositiveCone.lean)<br>
+  [`sourceFiniteOrderCone_add`](TransportConeEndpoint/SourceFiniteConeOperations.lean)<br>
+  Closedness and cone operations for the spectral-block form of the endpoint (not used by the headline proofs).
 
 The [problem and definitions](#the-problem) and [theorem map](#all-main-theorems) are above.
 A written proof for a general reader is in [paper/paper.pdf](paper/paper.pdf).
