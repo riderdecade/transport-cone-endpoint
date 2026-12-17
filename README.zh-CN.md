@@ -85,14 +85,15 @@ cd transport-cone-endpoint
 scripts/verify.sh
 ```
 
-脚本下载预编译的 Mathlib，然后
+脚本执行以下四步。已有 Mathlib 构建缓存时可运行 `scripts/verify.sh --skip-cache-download`。
+每次推送或提交拉取请求时，[GitHub Actions](.github/workflows/verify.yml) 都会执行相同的检查。
 
-1. 检查源码中没有 `sorry`、新公理或 `native_decide`；
-2. 构建全部模块；
-3. 检查主定理的陈述，以及它们只用到标准公理 `propext`、`Classical.choice`、`Quot.sound`；
+1. 检查源码中是否存在 `sorry`、新公理或 `native_decide`。
+2. 默认下载 Mathlib 构建缓存，随后构建全部模块。
+3. 核对主定理的陈述，确认它们只用到标准公理 `propext`、`Classical.choice` 和 `Quot.sound`。
 4. 在 Lean 内核中从空环境重放证明。
 
-最后输出 `verification PASSED`。没有 `bash` 时，直接运行第 2–4 步：
+全部通过后输出 `VERIFICATION PASSED`。没有 `bash` 时，可直接运行第 2–4 步。
 
 ```sh
 lake exe cache get

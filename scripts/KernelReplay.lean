@@ -41,9 +41,9 @@ def replayRoots (env : Environment) (roots : List Name) : IO Unit := do
     throw <| IO.userError "NONZERO_EMPTY_TRUST"
   unless empty.constants.toList.isEmpty do
     throw <| IO.userError "NONEMPTY_STARTING_ENVIRONMENT"
-  let checked ← Lean.Environment.replay closure empty
+  let checked ← Lean.Kernel.Environment.replay closure empty.toKernelEnv
   for n in roots do
-    unless (checked.toKernelEnv.find? n).isSome do
+    unless (checked.find? n).isSome do
       throw <| IO.userError s!"ROOT_MISSING_AFTER_REPLAY {n}"
   IO.println "KERNEL_REPLAY_SUCCESS"
 

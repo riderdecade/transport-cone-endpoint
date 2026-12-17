@@ -11,6 +11,34 @@ ones. Run with
 Any error makes the command fail.
 -/
 
+section
+
+open QuantumTransportEndpoint
+
+variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+
+example (h : ¬ FiniteDimensional ℂ H) :
+    sourceCfcLiteralEndpoint (H := H) ≠ closure (sourceOrthPairConeLiteral (H := H)) :=
+  main_endpoint_ne_closed_orthPairCone h
+
+example (h : ¬ FiniteDimensional ℂ H) :
+    ∃ T : sourceHilbert H →L[ℂ] sourceHilbert H,
+      T ∈ sourceCfcLiteralEndpoint (H := H) ∧
+      Metric.infDist T (closure (sourceOrthPairConeLiteral (H := H))) = 1 :=
+  main_endpoint_distance_one_from_orthPairClosure h
+
+example (h : ¬ FiniteDimensional ℂ H) :
+    ∃ T : sourceHilbert H →L[ℂ] sourceHilbert H,
+      (sourceOperatorNonnegative T ∧ ∀ ε : ℝ, 0 < ε →
+        ∃ q₀ : ℝ, 0 < q₀ ∧ ∀ q : ℝ, q₀ ≤ q →
+          ∃ (n : ℕ) (A : Fin n → H →L[ℂ] H),
+            (∀ i, sourceFiniteSpectrumSelfAdjoint (A i)) ∧
+            ‖T - ∑ i : Fin n, sourceTwoLevelFunctionalCost q (A i)‖ ≤ ε) ∧
+      Metric.infDist T (closure (sourceOrthPairConeLiteral (H := H))) = 1 :=
+  main_endpoint_distance_one_unfolded h
+
+end
+
 open Lean Elab Command
 
 def mainTheorems : List Name :=

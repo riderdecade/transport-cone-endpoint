@@ -101,15 +101,17 @@ cd transport-cone-endpoint
 scripts/verify.sh
 ```
 
-The script downloads prebuilt Mathlib, then
+The script runs four checks. If you already have Mathlib's build artifacts, use
+`scripts/verify.sh --skip-cache-download` to reuse them. [GitHub Actions](.github/workflows/verify.yml)
+runs the same checks on pushes and pull requests.
 
-1. checks that the sources contain no `sorry`, new axiom or `native_decide`;
-2. builds every module;
-3. checks the statements of the main theorems and that they use only the
-   standard axioms `propext`, `Classical.choice` and `Quot.sound`;
-4. replays the proofs in the Lean kernel, starting from an empty environment.
+1. Scan the Lean sources for `sorry`, new axioms and `native_decide`.
+2. Fetch Mathlib's cache by default and build every module.
+3. Check the main theorem statements and verify that they use only the
+   standard axioms `propext`, `Classical.choice` and `Quot.sound`.
+4. Replay the proofs in the Lean kernel, starting from an empty environment.
 
-It ends with `verification PASSED`. Without `bash`, run steps 2–4 directly:
+The script prints `VERIFICATION PASSED` on success. Without `bash`, run steps 2–4 directly.
 
 ```sh
 lake exe cache get
